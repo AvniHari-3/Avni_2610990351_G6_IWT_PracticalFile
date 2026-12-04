@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Student Portal</title>
+    
+    <style>
+        /* =======================================================
+           1. CORE & RESET STYLES (UI/UX: Legibility & Spacing)
+           ======================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f4f6f9;
+        }
+
+        /* =======================================================
+           2. HEADER & NAVIGATION BAR (UI/UX: Clear Layout)
+           ======================================================= */
+        header {
+            background-color: #003366; /* Deep Navy Blue */
+            color: #ffffff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Hover Feedback */
+        nav a:hover, nav a:focus {
+            background-color: #0055a5;
+        }
+
+        /* =======================================================
+           3. MAIN CONTAINER & LAYOUT GRID
+           ======================================================= */
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* 2 Parts Main, 1 Part Sidebar */
+            gap: 20px;
+        }
+
+        /* Fallback for smaller screens */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card Container (UI Component Consistency) */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            color: #003366;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 6px;
+        }
+
+        /* =======================================================
+           4. ALERTS & FEEDBACK MESSAGES (UI/UX: Status Clarity)
+           ======================================================= */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* =======================================================
+           5. FORMS & INPUT CONTROLS (UI/UX: Actionable & Clear)
+           ======================================================= */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0055a5;
+            box-shadow: 0 0 4px rgba(0, 85, 165, 0.3);
+        }
+
+        /* Buttons (UI/UX: Clear Visual Affordance) */
+        .btn {
+            display: inline-block;
+            background-color: #003366;
+            color: #ffffff;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #002244;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #545b62;
+        }
+
+        /* Quick Action Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .action-grid .btn {
+            text-align: center;
+            width: 100%;
+        }
+
+        /* =======================================================
+           6. FOOTER
+           ======================================================= */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #e0e0e0;
+            color: #555555;
+            margin-top: 20px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <h1>CampusConnect Portal</h1>
+        <nav aria-label="Portal Navigation">
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#quick-actions">Actions</a></li>
+                <li><a href="#helpdesk">Support</a></li>
+                <li><a href="#notices">Notices</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN PAGE CONTAINER -->
+    <div class="container">
+
+        <!-- LEFT COLUMN: Primary Student Content & Forms -->
+        <main>
+            
+            <!-- SECTION 1: DASHBOARD OVERVIEW -->
+            <section id="dashboard" class="card">
+                <h2>Welcome Back, Alex!</h2>
+                
+                <!-- Feedback Message / System Banner -->
+                <div class="alert alert-success">
+                    <strong>✓ Registration Confirmed:</strong> Your course enrollment for Fall 2026 has been successfully verified.
+                </div>
+
+                <p><strong>Student ID:</strong> STU-2026-8941</p>
+                <p><strong>Program:</strong> B.Sc. Computer Science (Year 3)</p>
+                <p><strong>Cumulative GPA:</strong> 3.82 / 4.00</p>
+            </section>
+
+            <!-- SECTION 2: QUICK ACTIONS & BUTTONS -->
+            <section id="quick-actions" class="card">
+                <h2>Quick Portal Actions</h2>
+                <p>Access your primary student tools and services instantly:</p>
+
+                <div class="action-grid">
+                    <button class="btn" onclick="alert('Navigating to Grades Sheet...')">View Grades</button>
+                    <button class="btn" onclick="alert('Opening Class Timetable...')">My Schedule</button>
+                    <button class="btn" onclick="alert('Redirecting to Fee Payment Portal...')">Pay Fees</button>
+                    <button class="btn btn-secondary" onclick="alert('Opening Digital Library...')">Library Portal</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: HELPDESK & FEEDBACK FORM -->
+            <section id="helpdesk" class="card">
+                <h2>Student Support &amp; Feedback Form</h2>
+                <p>Have a query or technical issue? Send a message directly to student support.</p>
+                <br>
+
+                <!-- Feedback Form with Native HTML5 Attributes -->
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you! Your feedback has been submitted.');">
+                    
+                    <div class="form-group">
+                        <label for="subject">Issue Category *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>-- Select a Category --</option>
+                            <option value="academic">Academic &amp; Course Registration</option>
+                            <option value="finance">Tuition &amp; Financial Aid</option>
+                            <option value="tech">IT &amp; Portal Login Issues</option>
+                            <option value="general">General Campus Query</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Contact Email Address *</label>
+                        <input type="email" id="email" name="email" value="alex.morgan@student.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Detailed Description *</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Describe your question or issue here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Query</button>
+                    <button type="reset" class="btn btn-secondary">Clear</button>
+
+                </form>
+            </section>
+
+        </main>
+
+        <!-- RIGHT COLUMN: Sidebar Notices & Information -->
+        <aside>
+            
+            <!-- ANNOUNCEMENTS CARD -->
+            <div id="notices" class="card">
+                <h2>Campus Announcements</h2>
+                
+                <div class="alert alert-info">
+                    <strong>📢 Midterm Exams:</strong> Exam timetables will be published on Nov 15, 2026.
+                </div>
+
+                <h3>Important Deadlines</h3>
+                <ul>
+                    <li><strong>Nov 10:</strong> Scholarship Application Deadline</li>
+                    <li><strong>Nov 20:</strong> Course Withdrawal Deadline</li>
+                    <li><strong>Dec 01:</strong> Winter Recess Begins</li>
+                </ul>
+            </div>
+
+            <!-- ADVISOR CONTACT CARD -->
+            <div class="card">
+                <h2>Academic Advisor</h2>
+                <p><strong>Dr. Robert Vance</strong></p>
+                <p>Department of Computer Science</p>
+                <p>Email: <a href="mailto:rvance@university.edu">rvance@university.edu</a></p>
+                <p>Office: Tech Building, Room 402</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 CampusConnect Portal — University Information Systems. All rights reserved.</p>
+        <p><a href="#top">Back to Top</a></p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+ 
+
+
+ 

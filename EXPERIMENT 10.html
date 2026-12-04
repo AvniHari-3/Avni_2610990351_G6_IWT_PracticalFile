@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Life & Course Signup - Westbridge College</title>
+  <style>
+    /* Basic Reset & Styling */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background-color: #f4f7f6;
+    }
+
+    header {
+      background-color: #002b49;
+      color: white;
+      padding: 1rem 2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover, nav a:focus {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 800px;
+      margin: auto;
+      background: white;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    form {
+      background: #f9f9f9;
+      padding: 1.5rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    fieldset {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+    }
+
+    legend {
+      font-weight: bold;
+      padding: 0 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="email"], select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #002b49;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #004070;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #002b49;
+      color: white;
+      margin-top: 2rem;
+    }
+
+    /* CRITICAL FOR ACCESSIBILITY: Visible Focus States */
+    a:focus, button:focus, input:focus, select:focus {
+      outline: 3px solid #ffbf47;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Semantic Header & Navigation -->
+  <header>
+    <h1>Westbridge College Student Portal</h1>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="#about">About Campus</a></li>
+        <li><a href="#events">Upcoming Events</a></li>
+        <li><a href="#signup">Course Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main>
+    
+    <!-- Hero Section with Descriptive Alt Text -->
+    <section id="about">
+      <h2>Welcome Back, Students!</h2>
+      <p>Explore campus life, check out upcoming student activities, and register for your next semester courses below.</p>
+      
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" 
+           alt="Diverse group of college students smiling and studying together on a grassy campus quad." 
+           class="hero-img">
+    </section>
+
+    <!-- Content Section -->
+    <section id="events">
+      <h2>Campus Highlights</h2>
+      <article>
+        <h3>Fall Club Fair</h3>
+        <p>Join over 50 student-run clubs and organizations this Thursday at the Student Union courtyard from 10:00 AM to 3:00 PM.</p>
+      </article>
+    </section>
+
+    <!-- Accessible Form Section -->
+    <section id="signup">
+      <h2>Express Course Interest Form</h2>
+      <form action="#" method="POST">
+        
+        <fieldset>
+          <legend>Student Information</legend>
+          
+          <div class="form-group">
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" required>
+          </div>
+
+          <div class="form-group">
+            <label for="studentemail">Campus Email:</label>
+            <input type="email" id="studentemail" name="studentemail" required>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Course Preferences</legend>
+          
+          <div class="form-group">
+            <label for="department">Select Department:</label>
+            <select id="department" name="department">
+              <option value="">--Please choose an option--</option>
+              <option value="cs">Computer Science</option>
+              <option value="eng">English Literature</option>
+              <option value="bio">Biology</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <button type="submit">Submit Request</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer>
+    <p>&copy; 2026 Westbridge College. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
+
+
+
+
+ 
+ 

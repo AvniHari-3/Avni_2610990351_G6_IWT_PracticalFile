@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validated Student Registration Portal</title>
+</head>
+<body id="top">
+
+    <!-- HEADER SECTION -->
+    <header>
+        <h1>Validated Student Registration Portal</h1>
+        <p>Please fill out the form below. Fields marked with an asterisk (*) are required.</p>
+    </header>
+
+    <hr>
+
+    <main>
+        <!-- REGISTRATION FORM -->
+        <form action="#" method="POST">
+
+            <!-- =======================================================
+                 FIELDSET 1: Account & Contact Details
+                 ======================================================= -->
+            <fieldset>
+                <legend><strong>Account &amp; Personal Info</strong></legend>
+
+                <!-- Text Field with pattern & required -->
+                <p>
+                    <label for="student-id">Student ID / Roll No. *:</label><br>
+                    <input type="text" 
+                           id="student-id" 
+                           name="student_id" 
+                           placeholder="e.g. STU-1234" 
+                           pattern="STU-[0-9]{4}" 
+                           title="Must start with 'STU-' followed by 4 numbers (e.g. STU-1234)" 
+                           required>
+                </p>
+
+                <!-- Text Field with minlength & maxlength -->
+                <p>
+                    <label for="full-name">Full Name *:</label><br>
+                    <input type="text" 
+                           id="full-name" 
+                           name="full_name" 
+                           placeholder="John Doe" 
+                           minlength="3" 
+                           maxlength="50" 
+                           required>
+                </p>
+
+                <!-- Email Input Type -->
+                <p>
+                    <label for="email">Official Email Address *:</label><br>
+                    <input type="email" 
+                           id="email" 
+                           name="email" 
+                           placeholder="student@college.edu" 
+                           required>
+                </p>
+
+                <!-- Password with minlength -->
+                <p>
+                    <label for="password">Portal Password *:</label><br>
+                    <input type="password" 
+                           id="password" 
+                           name="password" 
+                           minlength="8" 
+                           placeholder="Minimum 8 characters" 
+                           required>
+                </p>
+
+                <!-- Phone Field using pattern -->
+                <p>
+                    <label for="phone">10-Digit Mobile Number *:</label><br>
+                    <input type="tel" 
+                           id="phone" 
+                           name="phone" 
+                           placeholder="9876543210" 
+                           pattern="[0-9]{10}" 
+                           title="Please enter exactly 10 digits" 
+                           required>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- =======================================================
+                 FIELDSET 2: Academic & Age Details (min, max, number, date)
+                 ======================================================= -->
+            <fieldset>
+                <legend><strong>Academic &amp; Demographics</strong></legend>
+
+                <!-- Date Input with min and max limits -->
+                <p>
+                    <label for="dob">Date of Birth *:</label><br>
+                    <input type="date" 
+                           id="dob" 
+                           name="dob" 
+                           min="1990-01-01" 
+                           max="2010-12-31" 
+                           required>
+                </p>
+
+                <!-- Number Field with min and max bounds -->
+                <p>
+                    <label for="age">Age (Years) *:</label><br>
+                    <input type="number" 
+                           id="age" 
+                           name="age" 
+                           min="16" 
+                           max="60" 
+                           placeholder="16 - 60" 
+                           required>
+                </p>
+
+                <!-- Number Field for GPA/Percentage -->
+                <p>
+                    <label for="gpa">High School Percentage / GPA *:</label><br>
+                    <input type="number" 
+                           id="gpa" 
+                           name="gpa" 
+                           min="0" 
+                           max="100" 
+                           step="0.01" 
+                           placeholder="e.g. 85.50" 
+                           required>
+                </p>
+
+                <!-- Dropdown Select (Required choice) -->
+                <p>
+                    <label for="department">Select Department *:</label><br>
+                    <select id="department" name="department" required>
+                        <option value="" disabled selected>-- Choose a Department --</option>
+                        <option value="cs">Computer Science &amp; Engineering</option>
+                        <option value="ee">Electrical Engineering</option>
+                        <option value="me">Mechanical Engineering</option>
+                        <option value="ba">Business Administration</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- =======================================================
+                 FIELDSET 3: Additional Notes (Textarea length check)
+                 ======================================================= -->
+            <fieldset>
+                <legend><strong>Additional Remarks</strong></legend>
+
+                <!-- Textarea with maxlength constraint -->
+                <p>
+                    <label for="notes">Statement of Purpose (Max 250 characters):</label><br>
+                    <textarea id="notes" 
+                              name="notes" 
+                              rows="4" 
+                              cols="50" 
+                              maxlength="250" 
+                              placeholder="Tell us briefly about your goals..."></textarea>
+                </p>
+            </fieldset>
+
+            <br>
+
+            <!-- =======================================================
+                 FIELDSET 4: Submission & Checkbox Validation
+                 ======================================================= -->
+            <fieldset>
+                <legend><strong>Confirmation</strong></legend>
+
+                <!-- Checkbox validation -->
+                <p>
+                    <input type="checkbox" id="terms" name="terms_agreed" required>
+                    <label for="terms">I confirm that all provided details are correct. *</label>
+                </p>
+
+                <!-- Form Control Buttons -->
+                <p>
+                    <button type="submit">Submit Registration</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+            </fieldset>
+
+        </form>
+    </main>
+
+    <hr>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 University Admissions Office. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+ 
+ 
+
+
+ 

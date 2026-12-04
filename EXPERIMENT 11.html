@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Styling Demo for Beginners</title>
+
+  <!-- LINKING EXTERNAL CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- INTERNAL CSS -->
+  <style>
+    /* Styling specific to this page using internal CSS */
+    .highlight-box {
+      background-color: #fef3c7; /* Warm amber color */
+      border-left: 5px solid #d97706;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .highlight-box h3 {
+      color: #92400e;
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Using External CSS Selector (#main-heading) -->
+  <h1 id="main-heading">CSS Styling Guide</h1>
+
+  <div class="card">
+    <h2>1. External CSS</h2>
+    <p>The styles for this main card, body background, and header are loaded from a separate file called <code>styles.css</code> using the <code>&lt;link&gt;</code> tag. This is the best practice for styling real websites!</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Internal CSS</h2>
+    <p>The yellowish notification box below is styled using internal CSS placed right inside the <code>&lt;style&gt;</code> tag in the HTML header section.</p>
+    
+    <!-- Internal CSS Box -->
+    <div class="highlight-box">
+      <h3>Quick Note</h3>
+      <p>Internal CSS affects only this specific HTML document.</p>
+    </div>
+  </div>
+<div class="card">
+    <h2>3. Inline CSS</h2>
+    <p>Inline CSS lets you apply styles directly to a single HTML tag using the <code>style</code> attribute.</p>
+    
+    <!-- INLINE CSS applied directly -->
+    <p style="color: #dc2626; font-weight: bold; font-style: italic;">
+      This specific paragraph is styled entirely using Inline CSS (red, bold, and italic text).
+    </p>
+  </div>
+
+</body>
+</html>
+

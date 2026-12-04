@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-classes & Pseudo-elements Tutorial</title>
+    <style>
+        /* Base page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h2 {
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ==========================================
+           1. ::BEFORE PSEUDO-ELEMENT (Decorative)
+           ========================================== */
+        /* Inserts a star icon right before the heading text */
+        h2::before {
+            content: "★ ";
+            color: #f39c12;
+        }
+
+        /* ==========================================
+           2. PSEUDO-CLASS (:hover)
+           ========================================== */
+        .btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Changes button background color when the user hovers over it */
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* ==========================================
+           3. ::AFTER PSEUDO-ELEMENT (Functional)
+           ========================================== */
+        /* Inserts an arrow icon after the button text without touching HTML */
+        .btn::after {
+            content: " →";
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        /* Moves the arrow slightly to the right on hover for a smooth animation */
+        .btn:hover::after {
+            transform: translateX(5px);
+        }
+
+        .note {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Special Feature</h2>
+        <p>This card demonstrates how pseudo-elements can insert content and icons, and how pseudo-classes make elements interactive—all without adding extra tags to the HTML.</p>
+        
+        <!-- Regular HTML link acting as a button -->
+        <a href="#" class="btn">Explore More</a>
+        
+        <div class="note">Notice the star and the arrow were added purely via CSS!</div>
+    </div>
+
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Card - Box Model & Box-Sizing Demo</title>
+  <style>
+    /* ==========================================
+       1. THE BOX-SIZING GOLDEN RULE
+       Using 'border-box' tells the browser to include 
+       padding and borders inside the element's specified 
+       width and height, preventing unexpected stretching!
+       ========================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      /* Margin centers the card container on the page */
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* ==========================================
+       2. THE SERVICE CARD CONTAINER
+       ========================================== */
+    .service-card {
+      /* Width and Height */
+      width: 100%;
+      max-width: 350px; /* Ensures it doesn't get too wide on large screens */
+      
+      /* Background */
+      background-color: #ffffff;
+      
+      /* Borders & Shape */
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      
+      /* Padding (Space INSIDE the card, between border and content) */
+      padding: 30px;
+      
+      /* Margin (Space OUTSIDE the card, pushes away from other elements) */
+      margin: 0 auto;
+
+      /* Visual Polish: Drop shadow */
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card Typography & Inner Elements */
+    .badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .service-card h2 {
+      color: #1e293b;
+      font-size: 1.5rem;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      color: #64748b;
+      font-weight: normal;
+    }
+
+    .service-card p {
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Action Button */
+    .card-btn {
+      display: block;
+      width: 100%;
+      background-color: #2563eb;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
+
+    .card-btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Service Card Element -->
+  <div class="service-card">
+    <span class="badge">Popular Choice</span>
+    <h2>Web Design Pro</h2>
+    <div class="price">$499 <span>/ project</span></div>
+    <p>Get a custom, fully responsive 5-page business website optimized for speed, SEO, and mobile devices.</p>
+    <a href="#" class="card-btn">Book This Service</a>
+  </div>
+
+</body>
+</html>
+
+
+
+
+ 

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - Selectors & Specificity Demo</title>
+  <style>
+    /* ==========================================
+       1. INHERITANCE
+       Properties like font-family and color set on 
+       the body element are automatically inherited by 
+       child elements (p, h1, etc.) unless overridden.
+       ========================================== */
+    body {
+      font-family: Arial, sans-serif;
+      color: #333333; /* Inherited by text across the page */
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* ==========================================
+       2. ELEMENT SELECTOR
+       Targets all <header> tags on the page directly.
+       ========================================== */
+    header {
+      text-align: center;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================
+       3. ID SELECTOR (#)
+       Targets a unique element with id="main-title".
+       IDs have very high specificity!
+       ========================================== */
+    #main-title {
+      color: #1d4ed8;
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================
+       4. CLASS SELECTOR (.)
+       Targets any element with class="card". Can be 
+       reused across many elements.
+       ========================================== */
+    .card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    /* ==========================================
+       5. ATTRIBUTE SELECTOR ([...])
+       Targets elements with specific attributes or attribute values.
+       ========================================== */
+    span[data-status="active"] {
+      background-color: #d1fae5;
+      color: #065f46;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* ==========================================
+       6. COMBINED SELECTORS
+       Combining element, class, or descendant relationships.
+       ========================================== */
+    
+    /* Descendant selector: targets <li> elements inside .skills-list */
+    .skills-list li {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 6px 12px;
+      margin-bottom: 6px;
+      border-radius: 4px;
+      list-style-type: none;
+    }
+
+    /* Element + Class combined: targets <p> tags that specifically have class 'bio-text' */
+    p.bio-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    /* ==========================================
+       7. SPECIFICITY DEMONSTRATION
+       Specificity decides which rule wins when rules conflict.
+       ========================================== */
+    
+    /* Rule A: Class selector gives text an Amber color */
+    .highlight-text {
+      color: #d97706; 
+    }
+
+    /* Rule B: ID selector (#special-box) has higher specificity than a class.
+       Even though both are applied, the ID color wins out! */
+    #special-box {
+      color: #dc2626; /* Red - wins over amber because IDs beat classes */
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header uses Element selector & ID selector (#main-title) -->
+  <header>
+    <h1 id="main-title">Alex Morgan</h1>
+    <p>Computer Science Student | <span data-status="active">Status: Online</span></p>
+  </header>
+
+  <!-- Main content uses Class selectors (.card) -->
+  <main>
+    <section class="card">
+      <h2>About Me</h2>
+      <!-- Uses Element + Class combined selector (p.bio-text) -->
+      <p class="bio-text">Hello! I am a passionate sophomore learning web development, algorithms, and data structures. I love building clean, accessible user interfaces.</p>
+    </section>
+
+    <section class="card">
+      <h2>Technical Skills</h2>
+      <!-- Uses Descendant combined selector (.skills-list li) -->
+      <ul class="skills-list">
+        <li>HTML5 & Semantic Markup</li>
+        <li>CSS Selectors & Specificity</li>
+        <li>JavaScript Basics</li>
+      </ul>
+</section>
+
+    <section class="card">
+      <h2>Specificity Lesson</h2>
+      <!-- Demonstrating Specificity: Both classes/IDs applied -->
+      <p class="highlight-text" id="special-box">
+        Look closely: This paragraph has both the <code>.highlight-text</code> class (Amber) and the <code>#special-box</code> ID (Red). Because IDs have higher specificity than classes, the browser overrides the class style and renders the text in Red!
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>
+
+

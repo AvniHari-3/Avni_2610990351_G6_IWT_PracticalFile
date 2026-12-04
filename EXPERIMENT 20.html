@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenwood State College</title>
+    <style>
+        /* ==========================================
+           1. CSS Reset & Base Styles
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* ==========================================
+           2. Header & Navigation (Fixed Alignment)
+           ========================================== */
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        /* Working Link Hover State */
+        nav a:hover {
+            color: #ffcc00;
+        }
+
+        /* ==========================================
+           3. Hero Section (Centered Content)
+           ========================================== */
+        .hero {
+            background: linear-gradient(rgba(0,0,50,0.6), rgba(0,0,50,0.6)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #003366;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #e6b800;
+        }
+
+        /* ==========================================
+           4. Main Content Grid (Responsive Layout)
+           ========================================== */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 3rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+
+        /* ==========================================
+           5. Footer
+           ========================================== */
+        footer {
+            text-align: center;
+            background-color: #003366;
+            color: white;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Working Navigation Links -->
+    <header>
+        <div class="logo">🎓 Greenwood College</div>
+        <nav>
+            <ul>
+                <!-- Working internal anchor links and relative paths -->
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Welcome to Greenwood State College</h1>
+        <p>Shape your future with world-class education and hands-on experience.</p>
+        <a href="#courses" class="btn">Explore Courses</a>
+    </section>
+
+    <!-- Main Content Grid -->
+    <div class="container">
+        <div id="about" class="card">
+            <h3>About Our College</h3>
+            <p>Founded in 1950, Greenwood is dedicated to academic excellence, innovation, and fostering a diverse community of learners.</p>
+        </div>
+
+        <div id="courses" class="card">
+            <h3>Featured Programs</h3>
+            <p>Choose from over 50 undergraduate and graduate programs across computer science, business, arts, and engineering.</p>
+        </div>
+
+        <div id="contact" class="card">
+            <h3>Admissions & Contact</h3>
+            <p>Ready to apply? Reach out to our admissions team at admissions@greenwood.edu or call us at (555) 123-4567.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Greenwood State College. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+ 

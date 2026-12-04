@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation & Motion Showcase</title>
+    <style>
+        /* ==========================================
+           1. Base Styling & Variables
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #38bdf8;
+        }
+
+        header p {
+            color: #94a3b8;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            
+            /* 2. TRANSITION: Tells the browser to animate changes smoothly */
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+        }
+
+        /* ==========================================
+           3. CSS TRANSFORMS (Triggered on Hover)
+           ========================================== */
+        
+        /* Card 1: Lift up and scale slightly */
+        .card-scale:hover {
+            transform: translateY(-10px) scale(1.03); /* Moves up 10px and grows 3% */
+            box-shadow: 0 12px 20px rgba(56, 189, 248, 0.2);
+            background-color: #334155;
+        }
+
+        /* Card 2: Rotate element on hover */
+        .card-rotate:hover {
+            transform: rotate(3deg) scale(1.02); /* Tilts 3 degrees */
+            box-shadow: 0 12px 20px rgba(236, 72, 153, 0.2);
+        }
+
+        /* ==========================================
+           4. KEYFRAME ANIMATIONS (Continuous Motion)
+           ========================================== */
+        
+        /* Define the floating keyframe animation */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px); /* Moves up halfway through */
+            }
+            100% {
+                transform: translateY(0px); /* Returns to start */
+            }
+        }
+
+        /* Apply the keyframe animation to an image/icon container */
+        .floating-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite; /* Runs forever, takes 3 seconds per cycle */
+        }
+
+        /* Define a pulsing keyframe animation for the button */
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(14, 165, 233, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+            }
+        }
+
+        /* Interactive Button */
+        .btn {
+            display: inline-block;
+            background-color: #0ea5e9;
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            border: none;
+            cursor: pointer;
+            
+            /* Transition for color & transform */
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            
+            /* Apply continuous pulse animation */
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Button Hover & Active States */
+        .btn:hover {
+            background-color: #0284c7;
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.95); /* Shrinks slightly when clicked */
+        }
+
+        /* Card Content Styling */
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #f1f5f9;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CSS Motion Playground</h1>
+        <p>Hover over the cards and watch the elements move!</p>
+    </header>
+
+    <div class="container">
+        <!-- Card 1: Hover Transform (Scale & Translate) -->
+        <div class="card card-scale">
+            <div class="floating-icon">🚀</div>
+            <h2>Smooth Lift & Scale</h2>
+            <p>This card uses a <strong>transition</strong> combined with <strong>translate</strong> and <strong>scale</strong> transforms to lift smoothly when you hover over it.</p>
+        </div>
+
+        <!-- Card 2: Hover Transform (Rotate) -->
+        <div class="card card-rotate">
+            <div class="floating-icon" style="animation-delay: 1.5s;">🎨</div>
+            <h2>Playful Rotation</h2>
+            <p>Using a slight <strong>rotate</strong> transform adds personality and makes interactive cards feel more tactile and responsive to the user.</p>
+        </div>
+
+        <!-- Card 3: Keyframe Animation & Button Effects -->
+        <div class="card card-scale">
+            <div class="floating-icon" style="animation-delay: 0.7s;">✨</div>
+            <h2>Keyframe Animations</h2>
+            <p>The icon floats continuously using <strong>@keyframes</strong>, and the button features a pulsing glow effect along with click feedback.</p>
+            <a href="#" class="btn">Click Me</a>
+        </div>
+    </div>
+
+</body>
+</html> 
+
+
+
+
+
+ 
+
+
+ 

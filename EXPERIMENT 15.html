@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essential for responsiveness on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily News</title>
+    <style>
+        /* ==========================================
+           1. CSS Reset & Base Relative Units
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            /* Using relative units (rem) for root font size scaling */
+            font-size: 1rem; 
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* ==========================================
+           2. Viewport Units & Mobile-First Layout
+           ========================================== */
+        header {
+            background-color: #1a1a1a;
+            color: #fff;
+            /* Viewport width (vw) makes padding scale smoothly with screen size */
+            padding: 2vw 4vw;
+            text-align: center;
+        }
+
+        header h1 {
+            /* Viewport units (vw) scale heading size dynamically */
+            font-size: 7vw; 
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 3.5vw;
+            color: #ccc;
+        }
+
+        .container {
+            /* Percentage (%) relative unit for fluid width */
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        /* Mobile-first layout: 1 column by default */
+        .news-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* Relative spacing */
+        }
+
+        .news-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .news-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #0056b3;
+        }
+
+        .news-card p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #1a1a1a;
+            color: #fff;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================
+           3. Media Queries & Breakpoints
+           ========================================== */
+
+        /* Tablet Breakpoint: Screen width 768px and up */
+        @media (min-width: 768px) {
+            header h1 {
+                font-size: 4vw; /* Scale down text proportionally for tablets */
+            }
+            
+            header p {
+                font-size: 2vw;
+            }
+
+            /* Switch grid to a 2-column layout on tablets */
+            .news-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+                gap: 2rem;
+            }
+
+            /* Make the first news card span across both columns as a "featured" post */
+            .news-card:first-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* Desktop Breakpoint: Screen width 1024px and up */
+        @media (min-width: 1024px) {
+            header h1 {
+                font-size: 3rem; /* Cap text size with rem units so it doesn't get too large */
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            /* Switch grid to a 3-column layout on desktops */
+            .news-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+            }
+
+            /* Featured post spans 2 columns, leaving room for side items */
+            .news-card:first-child {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Daily News</h1>
+        <p>Your trusted source for local and world updates</p>
+    </header>
+
+    <div class="container">
+        <main class="news-grid">
+            <article class="news-card">
+                <h2>Global Tech Summit Announces Breakthroughs in Renewable Energy</h2>
+                <p>Industry leaders gathered today to showcase new solar efficiency metrics that promise to lower consumer costs significantly over the next decade.</p>
+            </article>
+
+            <article class="news-card">
+                <h2>Local Community Opens New Public Library</h2>
+                <p>After two years of renovation, the downtown branch opens its doors featuring modern digital labs and expanded children's literature sections.</p>
+            </article>
+
+            <article class="news-card">
+                <h2>Markets Rally Following Positive Economic Reports</h2>
+                <p>Stocks surged across major indexes this morning as employment figures exceeded analyst expectations for the third consecutive quarter.</p>
+            </article>
+
+            <article class="news-card">
+                <h2>Local Sports Team Secures Championship Victory</h2>
+                <p>In a thrilling overtime finish, the local varsity squad clinched the state title in front of a packed stadium of cheering fans.</p>
+            </article>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 The Daily News Portal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+

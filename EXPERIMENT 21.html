@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFest 2026 - Annual College Event</title>
+    
+    <!-- Performance: Preload critical CSS and fonts -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Performance: Preconnect to external font/CDN origins if used -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+
+    <!-- Hero Section with Background Optimization -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>TechFest 2026</h1>
+            <p>Join us for the biggest coding and robotics showdown of the year!</p>
+            <a href="#events" class="btn">Explore Events</a>
+        </div>
+    </header>
+
+    <!-- Main Content / Events Grid -->
+    <main class="container" id="events">
+        <h2>Featured Events</h2>
+        <div class="grid">
+            
+            <!-- Event Card 1: Using <picture> for next-gen formats and responsive sizing -->
+            <article class="card">
+                <picture>
+                    <source media="(max-width: 600px)" srcset="event1-small.webp" type="image/webp">
+                    <source media="(min-width: 601px)" srcset="event1-large.webp" type="image/webp">
+                    <img src="event1-large.jpg" alt="Coding Hackathon participants collaborating" loading="lazy" width="600" height="400">
+                </picture>
+                <div class="card-body">
+                    <h3>24-Hour Hackathon</h3>
+                    <p>Build innovative solutions and win exciting cash prizes.</p>
+                </div>
+            </article>
+
+            <!-- Event Card 2 -->
+            <article class="card">
+                <picture>
+                    <source media="(max-width: 600px)" srcset="event2-small.webp" type="image/webp">
+                    <source media="(min-width: 601px)" srcset="event2-large.webp" type="image/webp">
+                    <img src="event2-large.jpg" alt="Robo Wars combat arena" loading="lazy" width="600" height="400">
+                </picture>
+                <div class="card-body">
+                    <h3>Robo Wars</h3>
+                    <p>Witness ultimate bot combat in our custom arena.</p>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Optimized Media / Video Embed Section -->
+        <section class="video-section">
+            <h2>Highlights from Last Year</h2>
+            <div class="video-container">
+                <!-- Using loading="lazy" on iframes prevents heavy third-party resource blocks -->
+                <iframe 
+                    src="https://www.youtube-nocookie.com/embed/exampleVideoID" 
+                    title="TechFest Highlights" 
+                    loading="lazy" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Campus University. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
